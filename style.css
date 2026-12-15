@@ -167,7 +167,7 @@ form select{font:inherit;width:100%;min-height:39px;padding:7px 10px;border:1px 
 
 .task-purple{--marker:#8c72e3;--ink:#4e36a0;--tint:#f0eaff}
 .task-green{--marker:#49a47c;--ink:#245e46;--tint:#e7f6ed}
-.task-red{--marker:#e17784;--ink:#a12e40;--tint:#fce9ec}
+.task-red{--marker:#ef8b34;--ink:#853c0d;--tint:#fff0dd}
 .task-blue{--marker:#619aed;--ink:#245391;--tint:#eaf3ff}
 
 .edit-project{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid #ddd7fa;border-radius:8px;background:#fff;color:#523fbb;font-size:11px;font-weight:700;padding:6px 9px;white-space:nowrap}

@@ -22,7 +22,7 @@ for (const element of document.querySelectorAll('[data-icon]')) element.insertAd
 const taskColors = {
   purple:{label:'나의 업무', name:'보라색'},
   green:{label:'업체', name:'초록색'},
-  red:{label:'내부 업무', name:'빨간색'},
+  red:{label:'내부 업무', name:'주황색'},
   blue:{label:'행사 후', name:'파란색'},
 };
 const legacyStyles = {'운영':'operations','제작':'production','홍보':'promotion','후속':'followup'};
