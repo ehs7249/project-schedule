@@ -1,4 +1,5 @@
 nav.site-switch {
+  position: relative;
   box-sizing: border-box;
   display: flex;
   flex-wrap: wrap;
@@ -40,3 +41,40 @@ nav.site-switch {
   outline-offset: 2px;
 }
 
+nav.site-switch .sync-toggle {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  width: auto;
+  height: 32px;
+  padding: 0 9px;
+  border: 1px solid #e8e2f3;
+  border-radius: 7px;
+  background: #fff;
+  color: #4e3779;
+  font: 600 12px/1.4 system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+nav.site-switch .sync-toggle:hover {
+  background: #f5f0fc;
+}
+
+@media (max-width: 440px) {
+  nav.site-switch:has(.sync-toggle) {
+    padding-top: 42px;
+  }
+
+  nav.site-switch .sync-toggle {
+    top: 6px;
+    right: 10px;
+    transform: none;
+  }
+}
+#sync-dialog{width:min(440px,calc(100% - 24px))}
+#sync-dialog label{display:block;margin:12px 0 4px}
+#sync-dialog input{width:100%;padding:8px;margin-bottom:8px}
+#sync-dialog input[hidden],#sync-dialog [hidden]{display:none}
+#sync-dialog button{display:inline-flex;margin:4px 4px 4px 0;padding:7px 10px}

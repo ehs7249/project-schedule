@@ -61,7 +61,8 @@ main{width:min(1320px,94%)}
  .day .task{padding:2px;line-height:1.3}
 }
 </style>
-<link rel="stylesheet" href="site-switch.css?v=2">
+<link rel="stylesheet" href="site-switch.css?v=4">
+<script type="module" src="sync.js"></script>
 <nav class="site-switch" aria-label="서비스 전환"><a href="./worklog.html" aria-current="page">업무일지</a><a href="./">프로젝트 스케줄러</a></nav>
 <header><nav class="worklog-toolbar"><div class=brand onclick="go('')"><svg width="35" height="38" viewBox="0 0 35 38"><rect x="5" y="2" width="29" height="34" rx="6" fill="#765f99"/><path d="M2 10h6M2 19h6M2 28h6" stroke="#d9ccee" stroke-width="4" stroke-linecap="round"/><path d="M14 19l4 4 9-10" stroke="white" fill="none" stroke-width="3" stroke-linecap="round"/></svg>업무일지</div><button class=plain onclick="searchBox.showModal();findRows()">아이콘검색 업무 검색</button><div class="worklog-backup"><button id="backupWorklog" type="button">업무일지 백업</button><button id="restoreWorklog" type="button">불러오기</button><label class="worklog-retention"><input id="autoCleanWorklog" type="checkbox">30일 자동 정리</label></div></nav><div id="worklogBackupStatus" role="status"></div></header>
 <input id="worklogBackupFile" type="file" accept=".json,application/json" hidden>
