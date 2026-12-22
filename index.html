@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f8fc">
 <title>프로젝트 스케줄 · 행사 타임라인</title>
-<link rel="stylesheet" href="style.css?v=6">
-<script type="module" src="app.js?v=6"></script>
+<link rel="stylesheet" href="style.css?v=8">
+<script type="module" src="app.js?v=9"></script>
+<link rel="stylesheet" href="site-switch.css?v=2">
 </head>
 <body>
+<nav class="site-switch" aria-label="서비스 전환"><a href="./worklog.html">업무일지</a><a href="./" aria-current="page">프로젝트 스케줄러</a></nav>
 <div class="shell">
   <aside class="sidebar">
     <a class="brand" href="./"><span class="brand-icon" data-icon="calendar"></span><span>프로젝트 스케줄<small>행사 타임라인</small></span></a>
@@ -39,7 +41,7 @@
   </main>
 </div>
 <dialog id="new-project">
-  <form id="create-form"><div class="dialog-header"><div><h2>프로젝트 생성하기</h2><p>행사 유형과 행사일에 맞춰 업무를 자동으로 배치합니다.</p></div><button type="button" class="close" data-close="new-project" aria-label="닫기" data-icon="close"></button></div>
+  <form id="create-form"><div class="dialog-header"><div><h2>프로젝트 생성하기</h2><p>세미나와 스폰서십은 업무가 자동으로 배치됩니다. 기타는 빈 달력으로 시작합니다.</p></div><button type="button" class="close" data-close="new-project" aria-label="닫기" data-icon="close"></button></div>
   <label for="project-name">프로젝트 이름</label><input id="project-name" required maxlength="80" placeholder="예: 12월 고객 세미나">
   <label for="project-type">행사 유형</label><select id="project-type" required><option value="">행사 유형 선택</option></select>
   <label for="project-date">행사일</label><input id="project-date" type="date" required><small id="date-range"></small>

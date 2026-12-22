@@ -1,6 +1,6 @@
 import {templates} from './templates.js';
 
-export const projectTypes = {seminar:'세미나', sponsorship:'스폰서십'};
+export const projectTypes = {seminar:'세미나', sponsorship:'스폰서십', other:'기타'};
 
 export const dateKey = (date) => date.toISOString().slice(0, 10);
 export const dateFrom = (key) => new Date(key + 'T00:00:00Z');

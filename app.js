@@ -1,5 +1,5 @@
 import {enableDrag} from './drag.js?v=2';
-import {addDays, dateFrom, dateKey, dayDifference, eventDate, koreanHolidays, makeProject, projectTypes, reviseProject, todayInKorea} from './data.js?v=4';
+import {addDays, dateFrom, dateKey, dayDifference, eventDate, koreanHolidays, makeProject, projectTypes, reviseProject, todayInKorea} from './data.js?v=5';
 
 const icons = {
   calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4m-7 8h2m3 0h2"/>',
@@ -156,12 +156,15 @@ function renderProjects() {
   for (const folder of folders) {
     const group = document.createElement('div');
     group.className = 'folder-group';
+    const row = document.createElement('div');
+    row.className = 'folder-row';
+    row.dataset.folderOrder = folder.id;
     const header = document.createElement('button');
     header.className = 'folder-tab';
     header.dataset.folderDrop = folder.id;
     const isOpen = !collapsed.has(folder.id);
     header.setAttribute('aria-expanded', String(isOpen));
-    header.innerHTML = icon('folder') + '<span class="folder-name"></span><small></small>' + icon('right');
+    header.innerHTML = icon('folder') + '<span class="folder-name"></span><small></small><span class="drag-handle" title="끌어서 폴더 순서 변경">' + icon('grip') + '</span>' + icon('right');
     header.querySelector('.folder-name').textContent = folder.name;
     const members = projects.filter(project => project.folderId === folder.id);
     header.querySelector('small').textContent = members.length;
@@ -169,9 +172,38 @@ function renderProjects() {
       if (isOpen) collapsed.add(folder.id);
       else collapsed.delete(folder.id);
       renderProjects();
-      navigation.querySelector('[data-folder-drop="' + folder.id + '"]').focus();
+      navigation.querySelector('[data-folder-drop="' + CSS.escape(folder.id) + '"]').focus();
     };
-    group.append(header);
+    enableDrag(header, {
+      label:folder.name,
+      target:'[data-folder-order]',
+      onDrop:(destination) => {
+        const from = folders.indexOf(folder);
+        const to = folders.findIndex(entry => entry.id === destination.dataset.folderOrder);
+        if (to < 0 || from === to) return;
+        folders.splice(from, 1);
+        folders.splice(to, 0, folder);
+        save();
+        renderProjects();
+        notify('폴더 순서를 바꿨어요.');
+      },
+    });
+    const remove = document.createElement('button');
+    remove.className = 'folder-delete';
+    remove.setAttribute('aria-label', folder.name + ' 폴더 삭제');
+    remove.title = '폴더 삭제';
+    remove.innerHTML = icon('trash');
+    remove.onclick = () => askDelete('폴더 삭제', folder.name,
+      ' 폴더를 삭제할까요? 폴더 안의 프로젝트는 폴더 밖으로 옮깁니다.', () => {
+        for (const project of members) project.folderId = null;
+        folders.splice(folders.indexOf(folder), 1);
+        collapsed.delete(folder.id);
+        save();
+        renderProjects();
+        notify('폴더를 삭제했어요.');
+      });
+    row.append(header, remove);
+    group.append(row);
     if (isOpen && members.length) {
       const list = document.createElement('div');
       list.className = 'folder-members';
@@ -253,6 +285,9 @@ function renderCalendar() {
     const holidays = koreanHolidays(date.getUTCFullYear()).get(key) || [];
     const cell = document.createElement('div');
     cell.dataset.date = key;
+    cell.addEventListener('dblclick', (event) => {
+      if (!event.target.closest('button')) openAddTask(key);
+    });
     cell.className = 'day';
     cell.setAttribute('aria-label', eventDate(key));
     if (date.getUTCMonth() !== month) cell.classList.add('outside');
@@ -433,11 +468,15 @@ byId('folder-form').onsubmit = (event) => {
   renderProjects();
 };
 
-byId('add-task').onclick = () => {
+function openAddTask(date) {
   byId('add-form').reset();
   byId('new-task-name').setCustomValidity('');
-  byId('new-task-date').value = visibleMonth.slice(0,7) === active.date.slice(0,7) ? active.date : visibleMonth;
+  byId('new-task-date').value = date;
   byId('add-dialog').showModal();
+}
+byId('add-task').onclick = () => {
+  const date = visibleMonth.slice(0,7) === active.date.slice(0,7) ? active.date : visibleMonth;
+  openAddTask(date);
 };
 byId('add-form').onsubmit = (event) => {
   event.preventDefault();
