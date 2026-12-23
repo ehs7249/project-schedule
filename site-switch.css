@@ -62,7 +62,7 @@ nav.site-switch .sync-toggle:hover {
   background: #f5f0fc;
 }
 
-@media (max-width: 440px) {
+@media (max-width: 560px) {
   nav.site-switch:has(.sync-toggle) {
     padding-top: 42px;
   }

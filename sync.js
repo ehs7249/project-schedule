@@ -9,16 +9,21 @@ const documents = {
   'dayplan-v1':'프로젝트 일정',
   'worklog.v1':'업무일지',
   'worklog.partners':'파트너사 목록',
+  'worklog.memo.v1':'업무 메모장',
+  'worklog.projects.v1':'프로젝트',
 };
 const metadataKey = 'worklog-sync-baseline-v1';
 const connectedKey = 'worklog-sync-connected-v1';
 const nav = document.querySelector('.site-switch');
+const isProjectPage = Boolean(document.querySelector('.project-register'));
+const isMemoPage = !isProjectPage && Boolean(document.querySelector('.memo-page'));
 nav.insertAdjacentHTML('beforeend','<button type="button" class="sync-toggle">기기 연결</button>');
 document.body.insertAdjacentHTML('beforeend',`
 <dialog id="sync-dialog" aria-labelledby="sync-title">
  <h2 id="sync-title">기기 연결</h2>
  <p role="status" id="sync-status"></p>
  <p id="sync-instructions">회사에서는 연결 코드를 만들고, 집에서는 받은 코드를 입력하세요.</p>
+ <p id="sync-memo-notice" hidden>현재 메모는 이 브라우저에 저장돼요. 메모 동기화는 Supabase 설정을 반영한 후 사용할 수 있어요.</p>
  <button type="button" id="sync-code">연결 코드 만들기</button>
  <label for="sync-pair-input">연결 코드</label>
  <input id="sync-pair-input" autocomplete="off" spellcheck="false">
@@ -32,6 +37,8 @@ document.body.insertAdjacentHTML('beforeend',`
 </dialog>`);
 const element = id => document.getElementById(id);
 const dialog = element('sync-dialog');
+element('sync-memo-notice').hidden = !(isMemoPage || isProjectPage);
+if (isProjectPage) element('sync-memo-notice').textContent = '현재 프로젝트는 이 브라우저에 저장돼요. 프로젝트 동기화는 Supabase 설정을 반영한 후 사용할 수 있어요.';
 let conflict;
 let running = false;
 
@@ -95,7 +102,8 @@ async function sync() {
   running = true;
   let reload = false;
   try {
-    const {connected,documents:cloud} = await rpc('read');
+    const {connected,documents:cloud,memo_supported:memoSupported,projects_supported:projectsSupported} = await rpc('read');
+    element('sync-memo-notice').hidden = isProjectPage ? Boolean(projectsSupported) : !isMemoPage || Boolean(memoSupported);
     if (!connected) {
       status('기기 연결이 만료됐어요. 연결 코드로 다시 연결해 주세요.');
       localStorage.removeItem(connectedKey);
@@ -103,6 +111,8 @@ async function sync() {
     }
     const metadata = readMetadata();
     for (const name of Object.keys(documents)) {
+      if (name==='worklog.memo.v1' && !memoSupported) continue;
+      if (name==='worklog.projects.v1' && !projectsSupported) continue;
       const raw = localStorage.getItem(name);
       const local = raw===null ? null : JSON.parse(raw);
       const remote = cloud[name];

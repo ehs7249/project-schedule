@@ -3,81 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f8fc">
-<title>프로젝트 스케줄 · 행사 타임라인</title>
-<link rel="stylesheet" href="style.css?v=8">
-<script type="module" src="app.js?v=9"></script>
-<link rel="stylesheet" href="site-switch.css?v=4">
-<script type="module" src="sync.js"></script>
+<meta http-equiv="refresh" content="0; url=./worklog.html">
+<title>업무일지</title>
+<link rel="canonical" href="./worklog.html">
 </head>
 <body>
-<nav class="site-switch" aria-label="서비스 전환"><a href="./worklog.html">업무일지</a><a href="./" aria-current="page">프로젝트 스케줄러</a></nav>
-<div class="shell">
-  <aside class="sidebar">
-    <a class="brand" href="./"><span class="brand-icon" data-icon="calendar"></span><span>프로젝트 스케줄<small>행사 타임라인</small></span></a>
-    <button class="primary create" id="create" data-icon="plus">프로젝트 생성하기</button>
-    <div class="side-heading">프로젝트 <span id="project-count"></span><button id="create-folder" data-icon="folder-plus">폴더 추가</button></div>
-    <nav id="projects" aria-label="프로젝트"></nav>
-    <div class="backup-actions"><button id="export-data">일정 백업</button><button id="import-data">일정 가져오기</button><input id="backup-file" type="file" accept=".json,application/json" hidden></div>
-    <div class="sidebar-footer"><span data-icon="check"></span> 이 브라우저에 자동 저장</div>
-  </aside>
-  <main>
-    <section class="empty-state" id="empty-state" hidden><span class="event-icon" data-icon="calendar"></span><h1>등록된 프로젝트가 없어요</h1><button class="primary" id="create-empty" data-icon="plus">프로젝트 생성하기</button></section>
-    <div id="project-view"><div class="breadcrumb"><span data-icon="grid"></span> 프로젝트 <span data-icon="right"></span> <strong id="crumb"></strong></div>
-    <header class="page-header">
-      <div><h1 id="title"></h1><p id="description"></p></div>
-      <div class="project-actions"><div class="event-summary"><span class="event-icon" data-icon="flag"></span><div><small>행사일</small><strong id="event-date"></strong></div></div><button id="edit-project" class="edit-project" aria-label="행사 정보 수정">수정</button><button id="delete-project" class="danger-outline" aria-label="프로젝트 삭제" title="프로젝트 삭제" data-icon="trash"></button></div>
-    </header>
-    <section class="calendar" aria-label="업무 타임라인">
-      <div class="toolbar">
-        <div class="month-group"><div class="month-arrows"><button id="prev" aria-label="이전 달" data-icon="left"></button><button id="next" aria-label="다음 달" data-icon="right"></button></div><h2 id="month"></h2></div>
-        <div class="toolbar-actions"><button id="today">오늘</button><button id="go-event" data-icon="flag">행사일로</button><button class="primary" id="add-task" data-icon="plus">업무 추가</button></div>
-      </div>
-      <div class="calendar-scroll"><div class="calendar-inner">
-        <div class="weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
-        <div class="days" id="days"></div>
-      </div></div>
-      <footer class="calendar-footer"><div class="legend" id="legend"></div><div class="drag-note"><span data-icon="grip"></span> 업무를 끌어서 날짜를 변경할 수 있어요</div></footer>
-    </section></div>
-  </main>
-</div>
-<dialog id="new-project">
-  <form id="create-form"><div class="dialog-header"><div><h2>프로젝트 생성하기</h2><p>세미나와 스폰서십은 업무가 자동으로 배치됩니다. 기타는 빈 달력으로 시작합니다.</p></div><button type="button" class="close" data-close="new-project" aria-label="닫기" data-icon="close"></button></div>
-  <label for="project-name">프로젝트 이름</label><input id="project-name" required maxlength="80" placeholder="예: 12월 고객 세미나">
-  <label for="project-type">행사 유형</label><select id="project-type" required><option value="">행사 유형 선택</option></select>
-  <label for="project-date">행사일</label><input id="project-date" type="date" required><small id="date-range"></small>
-  <div class="dialog-actions"><button type="button" data-close="new-project">취소</button><button class="primary" type="submit">프로젝트 생성</button></div></form>
-</dialog>
-<dialog id="edit-dialog" aria-labelledby="edit-title"><form id="edit-form">
-<div class="dialog-header"><h2 id="edit-title">행사 정보 수정</h2><button type="button" class="close" data-close="edit-dialog" aria-label="닫기" data-icon="close"></button></div>
-<label for="edit-name">행사명</label><input id="edit-name" required maxlength="80">
-<label for="edit-date">행사일</label><input id="edit-date" type="date" required>
-<small>행사일을 변경하면 업무 날짜도 같은 일수만큼 이동합니다.</small>
-<label for="edit-type">행사 유형</label><select id="edit-type"></select>
-<small id="edit-type-note"></small>
-<div class="dialog-actions"><button type="button" data-close="edit-dialog">취소</button><button class="primary" type="submit">변경사항 저장</button></div>
-</form></dialog>
-<dialog id="task-dialog"><form id="move-form">
-<div class="dialog-header"><div><h2 id="task-title"></h2><p id="task-offset"></p></div><button type="button" class="close" data-close="task-dialog" aria-label="닫기" data-icon="close"></button></div>
-<label for="task-date">업무 날짜</label><input id="task-date" type="date" required>
-<div class="dialog-actions"><button type="button" id="delete-task" class="danger-outline" data-icon="trash">업무 삭제</button><button type="button" data-close="task-dialog">취소</button><button class="primary" type="submit">날짜 변경</button></div>
-</form></dialog>
-<dialog id="folder-dialog" aria-labelledby="folder-title"><form id="folder-form">
-<div class="dialog-header"><h2 id="folder-title">폴더 추가</h2><button type="button" class="close" data-close="folder-dialog" aria-label="닫기" data-icon="close"></button></div>
-<label for="folder-name">폴더 이름</label><input id="folder-name" required maxlength="60" placeholder="예: 고객 행사">
-<div class="dialog-actions"><button type="button" data-close="folder-dialog">취소</button><button class="primary" type="submit">폴더 만들기</button></div>
-</form></dialog>
-<dialog id="add-dialog" aria-labelledby="add-title"><form id="add-form">
-<div class="dialog-header"><h2 id="add-title">업무 추가</h2><button type="button" class="close" data-close="add-dialog" aria-label="닫기" data-icon="close"></button></div>
-<label for="new-task-name">업무 이름</label><input id="new-task-name" required maxlength="120" placeholder="예: 진행팀 리허설">
-<label for="new-task-date">업무 날짜</label><input id="new-task-date" type="date" required>
-<label for="new-task-category">업무 색상</label><select id="new-task-category"></select>
-<div class="dialog-actions"><button type="button" data-close="add-dialog">취소</button><button class="primary" type="submit">업무 추가</button></div>
-</form></dialog>
-<dialog id="delete-dialog" aria-labelledby="delete-title"><form id="delete-form">
-<div class="dialog-header"><div><h2 id="delete-title"></h2><p id="delete-message"></p></div><button type="button" class="close" data-close="delete-dialog" aria-label="닫기" data-icon="close"></button></div>
-<div class="dialog-actions"><button type="button" data-close="delete-dialog" autofocus>취소</button><button class="danger-solid" type="submit">삭제</button></div>
-</form></dialog>
-<div class="toast" id="toast" role="status"></div>
+<a href="./worklog.html">업무일지 열기</a>
 </body>
 </html>
